@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}All User Progress{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+        <div class="container mt-5">
+            <h3 class="mb-4 text-center" style="color: #b39ddb;">📊 All Users Quiz Progress</h3>
+
+            <table class="table table-bordered table-striped text-center">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Question</th>
+                        <th>Level</th>
+                        <th>Selected Answer</th>
+                        <th>Correct?</th>
+                        <th>Attempted At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in progress %}
+                    <tr>
+                        <td>{{ item.user.username }}</td>
+                        <td>{{ item.question.question }}</td>
+                        <td>{{ item.question.level }}</td>
+                        <td>{{ item.selected_answer }}</td>
+                        <td>{% if item.is_correct %}✅{% else %}❌{% endif %}</td>
+                        <td>{{ item.attempted_at|date:"d M Y, H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">No progress available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

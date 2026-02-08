@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}OTP Verification{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-sm p-5" style="max-width: 400px; width: 100%; border: 1px solid #d9ccff; border-radius:12px;">
+
+        <h3 class="text-center fw-bold mb-3" style="color:#b39ddb;">
+            OTP Verification
+        </h3>
+
+        <p class="text-center text-muted small mb-3">
+            Enter the 4-digit OTP sent to your email.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <input type="text" name="otp" class="form-control" placeholder="Enter OTP" maxlength="6" required>
+            </div>
+
+            <button class="btn w-100 mt-2 fw-semibold text-white" style="background-color:#b39ddb;">
+                Verify OTP
+            </button>
+        </form>
+
+        <p class="text-center mt-3 small mb-0">
+            Didn't receive OTP?
+            <a href="{% url 'forgot' %}" style="color:#b39ddb; font-weight:600;">Resend</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

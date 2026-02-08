@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container py-5" style="min-height: 80vh;">
+
+<!-- Header -->
+    <div class="text-center mb-5 mt-5">
+        <h2 class="fw-bold" style="color: #b39ddb;">🛠 Admin Dashboard</h2>
+        <p class="text-muted">
+            Manage quizzes and track user performance
+        </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+<!-- Add Question -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">➕ Add Question</h5>
+                    <p class="text-muted small">
+                        Create new quiz questions with difficulty levels.
+                    </p>
+                    <a href="{% url 'add' %}" class="btn btn-primary w-100">
+                        Add Question
+                    </a>
+                </div>
+            </div>
+        </div>
+
+<!-- View Questions -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">📋 Manage Questions</h5>
+                    <p class="text-muted small">
+                        View, edit, or delete existing questions.
+                    </p>
+                    <a href="{% url 'list' %}" class="btn btn-warning w-100">
+                        View Questions
+                    </a>
+                </div>
+            </div>
+        </div>
+
+<!-- User Progress -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100 text-center">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">📊 User Progress</h5>
+                    <p class="text-muted small">
+                        Track how users are performing across levels.
+                    </p>
+                    <a href="{% url 'admin_progress' %}" class="btn btn-success w-100">
+                        View Progress
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

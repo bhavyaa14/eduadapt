@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+
+    <div class="d-flex shadow-lg" style="border-radius:14px;">
+
+        <div class="d-none d-md-flex align-items-center justify-content-center px-5 rounded-start"
+            style="background: linear-gradient(135deg, #b39ddb, #d1c4e9); width: 420px;color: white;">
+
+            <div class="text-center px-3">
+                <h2 class="fw-bold mb-3">Join EduAdapt 🚀</h2>
+                <p class="fs-5 mb-0">
+                    Create your account,<br>
+                    attempt quizzes,<br>
+                    and track your progress
+                </p>
+            </div>
+        </div>
+
+        <div class="card p-5 rounded-end"
+            style="width: 450px; border: 1px solid #d9ccff;background-color: rgba(255,255,255,0.9);border-radius:0;">
+
+            <h3 class="text-center fw-bold mb-4" style="color:#b39ddb;">
+                Create Account
+            </h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    <input type="text" name="username" class="form-control" placeholder="Username" required>
+                </div>
+
+                <div class="mb-4">
+                    <input type="number" name="mobile_number" class="form-control" placeholder="Mobile number" required>
+                </div>
+
+                <div class="mb-4">
+                    <input type="email" name="email" class="form-control" placeholder="Email" required>
+                </div>
+
+                <div class="mb-4">
+                    <input type="password" name="password" class="form-control" placeholder="Password" required>
+                </div>
+
+                <button class="btn w-100 mt-3 fw-semibold text-white" style="background-color:#b39ddb;">
+                    Register
+                </button>
+            </form>
+
+            <p class="text-center mt-3 mb-0 small">
+                Already have an account?
+                <a href="{% url 'login' %}" style="color:#b39ddb; font-weight:600;">
+                    Login
+                </a>
+            </p>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

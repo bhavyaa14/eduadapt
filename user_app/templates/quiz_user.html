@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Quiz{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+
+        <div class="card p-4 text-white shadow-lg border-0" style="background-color:#b39ddb;">
+
+            {% if question %}
+            <form method="post">
+                {% csrf_token %}
+
+                <input type="hidden" name="question_id" value="{{ question.id }}">
+
+                <div class="text-center mb-3">
+                    <span class="badge px-3 py-2 fs-6
+            {% if current_level == 'Easy' %}bg-success
+            {% elif current_level == 'Medium' %}bg-warning text-dark
+            {% else %}bg-danger{% endif %}">
+                        Level: {{ current_level }}
+                    </span>
+                </div>
+
+                {% if level_up %}
+                <div class="alert alert-success text-center fw-semibold">
+                    🚀 Level Up! Welcome to {{ current_level }} level
+                </div>
+                {% endif %}
+
+                <div class="d-flex justify-content-between align-items-center mb-3 ">
+                    <p class="fw-light fs-5 mb-0" style="color: gray;">
+                        Question {{ question_number }} / {{ total_questions }}
+                    </p>
+                    <div class="fw-semibold">
+                        ⏱ <span id="timer">00:00</span>
+                    </div>
+                </div>
+
+                <p class="fw-semibold fs-5">{{ question.question }}</p>
+
+                <div class="d-grid gap-2">
+                    <input type="radio" class="btn-check" name="answer" id="optA" value="option_a" required>
+                    <label class="btn btn-outline-light text-start" for="optA">
+                        A. {{ question.option_a }}
+                    </label>
+
+                    <input type="radio" class="btn-check" name="answer" id="optB" value="option_b">
+                    <label class="btn btn-outline-light text-start" for="optB">
+                        B. {{ question.option_b }}
+                    </label>
+
+                    <input type="radio" class="btn-check" name="answer" id="optC" value="option_c">
+                    <label class="btn btn-outline-light text-start" for="optC">
+                        C. {{ question.option_c }}
+                    </label>
+
+                    <input type="radio" class="btn-check" name="answer" id="optD" value="option_d">
+                    <label class="btn btn-outline-light text-start" for="optD">
+                        D. {{ question.option_d }}
+                    </label>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-light px-4 fw-semibold">Submit</button>
+                </div>
+            </form>
+
+            {% else %}
+            <div class="text-center">
+                <h4>🎉 Quiz Completed</h4>
+                <a href="{% url 'quiz_progress' %}" class="btn btn-outline-light mt-3">
+                    View Progress
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const timerEl = document.getElementById("timer");
+    let timeLeft = Number("{{ time_left|default:0 }}");
+
+    function updateTimer() {
+        const min = Math.floor(timeLeft / 60);
+        const sec = timeLeft % 60;
+
+        timerEl.innerText =
+            `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+
+        if (timeLeft <= 10) timerEl.style.color = "red";
+        if (timeLeft <= 0) location.reload();
+
+        timeLeft--;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+
+{% endblock %}

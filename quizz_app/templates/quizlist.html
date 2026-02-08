@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center" style="min-height: 80vh;">
+        <div class="col-md-10">
+
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h4 class="text-center mb-4" style="color: #b39ddb;">All Questions</h4>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover text-center align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Questions</th>
+                                    <th>Option A</th>
+                                    <th>Option B</th>
+                                    <th>Option C</th>
+                                    <th>Option D</th>
+                                    <th>Answer</th>
+                                    <th>Mode</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for Q in questions %}
+                                <tr>
+                                    <td>{{ Q.id }}</td>
+                                    <td>{{ Q.question }}</td>
+                                    <td>{{ Q.option_a }}</td>
+                                    <td>{{ Q.option_b }}</td>
+                                    <td>{{ Q.option_c }}</td>
+                                    <td>{{ Q.option_d }}</td>
+                                    <td>{{ Q.correct_answer }}</td>
+                                    <td>{{ Q.level }}</td>
+                                    <td>
+                                        <a href="{% url 'update' Q.id %}" class="btn btn-sm rounded-pill"
+                                            style="background-color:green; color:#fff; font-weight:600;">
+                                            Update
+                                        </a>
+                                        <a href="{% url 'del' Q.id %}" class="btn btn-sm rounded-pill"
+                                            style="background-color:red; color:#fff; font-weight:600;">
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+from django import forms
+
+from user_app.models import CustomUser
+
+class UserregisterForm(forms.ModelForm):
+
+    class Meta:
+
+        model = CustomUser
+
+        fields = ["username","mobile_number","email","password"]
+
+class Forgotemailform(forms.Form):
+
+    email = forms.CharField(max_length= 30)
+
+
+class Otpverifyform(forms.Form):
+
+    otp = forms.CharField(max_length=10)
+
+class Resetpasswordform(forms.Form):
+
+    new_password = forms.CharField(max_length= 30)
+
+    confirm_password = forms.CharField(max_length= 30)

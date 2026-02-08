@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}My Progress{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+
+        <div class="container mt-1">
+
+            <h3 class="text-center mb-5" style="color: #b39ddb;">📊 My Quiz Progress</h3>
+
+            <div class="row text-center mb-4">
+                <div class="col-md-4">
+                    <div class="alert alert-primary">
+                        Total Attempted<br>
+                        <strong>{{ total_attempted }}</strong>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-success">
+                        Correct Answers<br>
+                        <strong>{{ correct_answers }}</strong>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-danger">
+                        Wrong Answers<br>
+                        <strong>{{ wrong_answers }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Level</th>
+                            <th>Attempted</th>
+                            <th>Correct</th>
+                            <th>Wrong</th>
+                            <th>Total Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if level_data %}
+                        {% for row in level_data %}
+                        <tr>
+                            <td>
+                                <span class="badge 
+                                {% if row.level == 'Easy' %}bg-success
+                                {% elif row.level == 'Medium' %}bg-warning text-dark
+                                {% else %}bg-danger{% endif %}">
+                                    {{ row.level }}
+                                </span>
+                            </td>
+                            <td>{{ row.attempted }}</td>
+                            <td>{{ row.correct }}</td>
+                            <td>{{ row.wrong }}</td>
+                            <td>{{ row.time_taken }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No progress yet</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
